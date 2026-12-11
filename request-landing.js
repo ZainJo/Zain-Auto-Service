@@ -1,0 +1,1 @@
+document.addEventListener('click',e=>{if(e.target.closest?.('a[href^="tel:"]')&&typeof gtag==='function')gtag('event','phone_click',{send_to:'G-3MRHNMEF91',service:document.querySelector('[data-request-landing]')?.dataset.requestLanding,link_placement:'service_landing',transport_type:'beacon'});});

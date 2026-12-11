@@ -1,0 +1,342 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><link rel="preload" as="image" href="../assets/roadside-hero.webp" type="image/webp" fetchpriority="high"><style id="home-critical-styles">:root{--navy:#071729;--navy2:#0c2742;--ink:#132238;--muted:#5f6f82;--amber:#ffad1f;--amber2:#ffd36a;--white:#fff;--mist:#f3f6f8;--line:#dce4ea;--radius:18px;--shadow:0 18px 50px rgba(4,19,35,.16)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#fff;line-height:1.6;font-size:16px}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{width:min(1160px,calc(100% - 40px));margin:auto}
+.topbar{background:var(--amber);color:#261a00;text-align:center;font-weight:800;padding:8px 16px;font-size:.9rem}
+.header{height:78px;background:rgba(7,23,41,.97);color:#fff;display:flex;align-items:center;position:sticky;top:0;z-index:20;border-bottom:1px solid rgba(255,255,255,.1)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;text-decoration:none}
+.brand-logo{display:block;width:190px;height:62px;object-fit:contain;border-radius:10px}
+.brand-mark{display:grid;place-items:center;width:42px;height:42px;border:2px solid var(--amber);border-radius:12px;color:var(--amber);font-size:1.15rem}
+.nav-links{display:flex;align-items:center;gap:24px}
+.nav-links a{text-decoration:none;color:#dbe7f0;font-weight:650;font-size:.94rem}
+.nav-links a:hover{color:var(--amber)}
+.language-switch{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:7px 11px;border:1px solid rgba(255,255,255,.55);border-radius:999px;color:#fff;text-decoration:none;font-size:.9rem;font-weight:800;white-space:nowrap}
+.language-switch:hover,.language-switch:focus-visible{border-color:var(--amber);color:var(--amber)}
+.language-switch-mobile{display:none}
+.language-notice{background:#102a43;color:#fff;border-bottom:2px solid var(--amber)}
+.language-notice-inner{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;padding:11px 0;font-size:.94rem;font-weight:650}
+.language-notice a{color:var(--amber2);font-weight:850;text-underline-offset:3px}
+.language-notice button{background:transparent;border:1px solid rgba(255,255,255,.6);border-radius:999px;color:#fff;padding:6px 12px;font:inherit;cursor:pointer}
+.language-notice button:hover,.language-notice button:focus-visible{border-color:var(--amber2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:999px;padding:13px 20px;text-decoration:none;font-weight:850;border:2px solid transparent;transition:.18s ease;cursor:pointer}
+.btn-primary{background:var(--amber);color:#211600}
+.btn-primary:hover{background:var(--amber2);transform:translateY(-1px)}
+.btn-outline{border-color:rgba(255,255,255,.55);color:#fff}
+.btn-outline:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+.btn-dark-outline{border-color:var(--navy);color:var(--navy)}
+.btn-dark-outline:hover{background:var(--navy);color:#fff}
+.service-process-heading{font-size:2rem!important;margin-top:34px}
+.service-process-actions{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0 14px}
+.hero{position:relative;min-height:690px;color:#fff;display:flex;align-items:center;background:linear-gradient(90deg,rgba(3,15,28,.96) 0%,rgba(3,15,28,.76) 44%,rgba(3,15,28,.1) 75%),url('../assets/roadside-hero.webp') center/cover no-repeat}
+.hero-content{max-width:670px;padding:90px 0 110px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--amber2);text-transform:uppercase;letter-spacing:.13em;font-weight:850;font-size:.78rem}
+.eyebrow:before{content:"";width:28px;height:2px;background:var(--amber)}
+h1,h2,h3{line-height:1.1;margin:0;letter-spacing:-.035em}
+h1{font-size:clamp(3rem,7vw,6rem);max-width:760px}
+h2{font-size:clamp(2rem,4.5vw,3.7rem)}
+h3{font-size:1.28rem}
+.hero p{font-size:1.18rem;max-width:610px;color:#dbe6ef;margin:24px 0 32px}
+.hero .hero-services{font-size:1.08rem;font-weight:800;line-height:1.7;color:#fff;margin:20px 0 8px}
+.hero-services span{color:var(--amber)}
+.hero-services a{color:inherit;text-decoration:underline;text-decoration-color:var(--amber);text-decoration-thickness:2px;text-underline-offset:5px}
+.hero-services a:hover,.hero-services a:focus-visible{color:var(--amber2)}
+.hero .hero-intro{margin:10px 0 25px}
+.hero .location-hint{font-size:.95rem;line-height:1.5;color:#f0f5f8;margin:17px 0 0;max-width:510px}
+.location-hint strong{color:var(--amber2)}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero-actions .btn{min-height:54px;padding:15px 24px}
+.hero-actions .btn-primary{font-size:1.1rem}
+.proof-strip{background:#102a43;color:#fff;border-top:1px solid rgba(255,255,255,.14)}
+.proof-strip-inner{display:grid;grid-template-columns:repeat(4,1fr);align-items:center;text-align:center}
+.proof-strip span{font-weight:800;padding:17px 12px;line-height:1.3;border-right:1px solid rgba(255,255,255,.16)}
+.proof-strip span:last-child{border-right:0}
+.trust-row{display:flex;gap:24px;flex-wrap:wrap;margin-top:34px;color:#dce8f1;font-size:.92rem;font-weight:700}
+.trust-row span:before{content:"✓";color:var(--amber);font-weight:900;margin-right:8px}
+.section.trust-section{padding:72px 0 82px}
+.trust-heading{max-width:760px;margin-bottom:30px}
+.trust-heading p{color:var(--muted);font-size:1.05rem;margin:18px 0 0}
+.experience-points{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;list-style:none;padding:0;margin:30px 0 0}
+.experience-points li{background:var(--mist);border:1px solid var(--line);border-radius:14px;padding:18px 20px;font-weight:800}
+.experience-points li:before{content:'✓';color:#916000;margin-right:11px}
+.choose-cards .card{border-top:4px solid var(--amber)}
+.section-choose{background:#fff}
+.photo-section{background:#fff}
+.photo-slots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px}
+.photo-slot{min-width:0;border:1px solid var(--line);background:#fff;border-radius:16px;overflow:hidden;display:block;text-decoration:none;box-shadow:0 8px 24px rgba(7,23,41,.07)}
+.photo-slot img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.photo-slot strong{display:block;padding:16px;font-size:1rem;line-height:1.25}
+.photo-slot:hover,.photo-slot:focus-visible{border-color:var(--amber);outline-color:var(--amber)}
+.image-disclosure{color:var(--muted);font-size:.88rem;margin:16px 0 0}
+.section.real-work{background:#f6f8fb;padding:48px 0}
+.real-work-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.real-work-card{margin:0;overflow:hidden;border-radius:16px;background:#fff;border:1px solid var(--line);box-shadow:0 8px 24px rgba(7,23,41,.07)}
+.real-work-card img{display:block;width:100%;height:175px;object-fit:cover}
+.real-work-card a{display:block}
+.real-work-card a:focus-visible{outline:3px solid var(--amber);outline-offset:-3px}
+.real-work-card:first-child img{object-position:center 38%}
+.real-work-card figcaption{padding:10px 12px;font-size:.9rem;line-height:1.3;font-weight:700;color:var(--ink)}
+.steps-action{margin-top:38px}
+.trust-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.trust-card{min-width:0;background:var(--mist);border:1px solid var(--line);border-radius:var(--radius);padding:26px;border-top:4px solid var(--amber)}
+.trust-card-featured{grid-row:span 2;background:var(--navy);border-color:var(--navy);color:#fff;padding:32px}
+.trust-card-number{display:block;color:var(--amber2);font-size:clamp(3.8rem,6vw,5.5rem);font-weight:950;line-height:1;margin-bottom:30px;letter-spacing:-.055em}
+.trust-card h3{font-size:1.2rem;line-height:1.25}
+.trust-card p{color:var(--muted);margin:12px 0 0}
+.trust-card-featured p{color:#d5e0e9}
+.trust-card a{display:inline-block;color:#845000;font-weight:850;text-underline-offset:4px;margin-top:12px}
+.mobile-quick-actions{display:none}
+.section{padding:92px 0}
+.section-soft{background:var(--mist)}
+.section-dark{background:var(--navy);color:#fff}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:42px}
+.section-head p{max-width:560px;color:var(--muted);margin:0}
+.section-dark .section-head p{color:#c1cfdb}
+.kicker{color:#b36b00;font-weight:900;text-transform:uppercase;letter-spacing:.12em;font-size:.76rem;margin-bottom:12px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.spanish-service-cards{grid-template-columns:repeat(5,minmax(0,1fr))}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:0 8px 30px rgba(7,23,41,.05)}
+.card-icon{width:48px;height:48px;border-radius:14px;background:#fff3d9;color:#8e5500;display:grid;place-items:center;font-size:1.35rem;margin-bottom:22px}
+.card p{color:var(--muted);margin:12px 0 0}
+.card h3 a,.service-detail h2 a{color:inherit;text-decoration:none}
+.card h3 a:hover,.service-detail h2 a:hover{color:#9a5c00;text-decoration:underline;text-underline-offset:4px}
+.service-promos{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:28px}
+.service-promo{position:relative;display:block;overflow:hidden;border-radius:var(--radius);background:var(--navy);box-shadow:var(--shadow);text-decoration:none}
+.service-promo img{width:100%;aspect-ratio:1/1;object-fit:cover;transition:transform .25s ease}
+.service-promo span{position:absolute;left:18px;right:18px;bottom:18px;padding:11px 15px;border-radius:12px;background:rgba(4,16,30,.9);color:#fff;font-weight:850;text-align:center}
+.service-promo:hover img{transform:scale(1.02)}
+.service-promo:focus-visible{outline:4px solid var(--amber);outline-offset:3px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.step{position:relative;padding:0 14px}
+.step-num{font-size:4.5rem;line-height:1;color:rgba(255,173,31,.25);font-weight:950;margin-bottom:-12px}
+.step p{color:#bac9d6}
+.area-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.area-panel{background:#fff;border:1px solid var(--line);border-radius:24px;padding:34px;box-shadow:var(--shadow)}
+.cities{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.city{padding:8px 13px;border-radius:99px;background:var(--mist);font-weight:700;color:#405064;text-decoration:none;border:1px solid transparent}
+.city:hover{color:#8e5500;border-color:#ffc75f;background:#fff8e8}
+.notice{border-left:4px solid var(--amber);background:#fff8e8;padding:16px 18px;border-radius:0 12px 12px 0;color:#5c461b;margin-top:24px}
+.cta{background:linear-gradient(135deg,var(--amber),#ffca55);border-radius:28px;padding:50px;display:flex;align-items:center;justify-content:space-between;gap:28px;color:#251900}
+.cta h2{max-width:680px}
+.cta .btn{background:var(--navy);color:#fff;white-space:nowrap}
+.page-hero{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:86px 0}
+.page-hero p{max-width:680px;color:#c6d4df;font-size:1.12rem}
+.page-hero-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:26px}
+.page-hero-actions .page-proof{color:#f4f7fa;font-size:.95rem;font-weight:750}
+.page-hero-actions .page-proof strong{color:var(--amber2)}
+.content-grid{display:grid;grid-template-columns:1fr 360px;gap:42px}
+.content-grid h2{font-size:2.4rem;margin-bottom:18px}
+.service-list{display:grid;gap:18px}
+.service-detail{border:1px solid var(--line);border-radius:18px;padding:25px}
+.service-detail p{color:var(--muted);margin-bottom:0}
+.sidebar{background:var(--navy);color:#fff;border-radius:22px;padding:30px;height:max-content;position:sticky;top:105px}
+.sidebar p{color:#c6d3dd}
+.sidebar .btn{width:100%;margin-top:10px}
+.contact-box{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:26px}
+.contact-item{border:1px solid var(--line);border-radius:16px;padding:22px;text-decoration:none}
+.contact-item small{display:block;color:var(--muted);font-weight:700}
+.contact-item strong{font-size:1.15rem}
+.footer{background:#04101e;color:#bdcbd7;padding:54px 0 28px}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:45px}
+.footer h3{color:#fff;margin-bottom:14px}
+.footer a{display:block;text-decoration:none;margin:7px 0}
+.footer a:hover{color:var(--amber)}
+.legal{border-top:1px solid rgba(255,255,255,.12);margin-top:36px;padding-top:22px;font-size:.85rem}
+.mobile-call{display:none}
+.menu-btn{display:none;background:none;border:0;color:#fff;font-size:1.5rem}
+.form-note{color:var(--muted);font-size:.9rem}
+.reviews{padding:52px 0;background:#fff}
+.review-panel{display:flex;align-items:center;justify-content:space-between;gap:28px;background:var(--mist);border:1px solid var(--line);border-radius:24px;padding:34px}
+.review-panel h2{display:flex;align-items:center;gap:16px}
+.review-panel p{margin:10px 0 0;color:var(--muted)}
+.review-panel>div{max-width:720px}
+.review-panel .review-rating{font-weight:850;color:var(--ink);display:flex;align-items:center;gap:12px}
+.review-panel .review-rating .stars{font-size:1.55rem;white-space:nowrap}
+.stars{color:#f4a900;font-size:clamp(1.35rem,3vw,2.2rem);letter-spacing:.06em}
+.faq details{border-bottom:1px solid var(--line);padding:18px 0}
+.faq summary{cursor:pointer;font-weight:850;font-size:1.05rem}
+.faq p{color:var(--muted)}
+@media(max-width:900px){.nav-links{display:none;position:absolute;top:78px;left:0;right:0;background:var(--navy);padding:24px 20px;flex-direction:column;align-items:flex-start}
+.spanish-service-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+.language-switch-mobile{display:inline-flex;margin-left:auto}
+.nav{gap:12px}
+.nav-links.open{display:flex}
+.menu-btn{display:block}
+.nav .btn-primary{display:none}
+.cards{grid-template-columns:1fr 1fr}
+.area-grid,.content-grid{grid-template-columns:1fr}
+.sidebar{position:static}
+.footer-grid{grid-template-columns:1fr 1fr}
+.hero{min-height:620px;background-position:62% center}
+.hero-content{padding:76px 0}
+.trust-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.photo-slots{grid-template-columns:repeat(3,minmax(0,1fr))}
+.real-work-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.proof-strip-inner{grid-template-columns:repeat(2,1fr)}
+.proof-strip span:nth-child(2){border-right:0}
+.proof-strip span:nth-child(-n+2){border-bottom:1px solid rgba(255,255,255,.16)}
+.trust-card-featured{grid-row:span 2}
+.mobile-call{display:flex;position:fixed;z-index:40;bottom:14px;left:16px;right:16px;background:var(--amber);color:#1f1500;padding:15px;border-radius:999px;justify-content:center;text-decoration:none;font-weight:950;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+body.trust-page .mobile-call{display:none}
+body.dual-mobile-actions .mobile-call{display:none}
+body.trust-page,body.dual-mobile-actions{padding-bottom:120px}
+.mobile-quick-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;z-index:40;bottom:12px;left:12px;right:12px;padding:8px;background:var(--navy);border:1px solid rgba(255,255,255,.18);border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.mobile-quick-actions .btn{font-size:.87rem;padding:11px 8px;line-height:1.2;text-align:center}
+.mobile-quick-actions .btn-location{background:#fff;color:var(--navy)}
+}
+@media(max-width:600px){.brand-logo{width:150px;height:54px}
+.language-notice-inner{gap:7px 14px;font-size:.9rem;justify-content:flex-start}
+.spanish-service-cards{grid-template-columns:1fr}
+.language-switch-mobile{font-size:.82rem;padding:6px 9px}
+.trust-grid{grid-template-columns:1fr}
+.trust-card-featured{grid-row:auto}
+.trust-card-number{margin-bottom:16px}
+.section.trust-section{padding:60px 0}
+.review-panel{display:block}
+.review-panel .btn{width:100%;margin-top:22px}
+.wrap{width:min(100% - 28px,1160px)}
+.topbar{font-size:.78rem}
+.brand span:last-child{font-size:.9rem}
+.hero{min-height:650px;background-position:68% center}
+.hero:before{content:"";position:absolute;inset:0;background:rgba(3,15,28,.25)}
+.hero-content{position:relative}
+.hero p{font-size:1.05rem}
+.hero{min-height:0}
+.hero-content{padding:55px 0 63px}
+.hero h1{font-size:clamp(2.5rem,11vw,4.2rem)}
+.hero-actions{display:grid;grid-template-columns:1fr}
+.hero-actions .btn{width:100%}
+.service-process-actions{display:grid;grid-template-columns:1fr}
+.proof-strip span{font-size:.84rem;padding:12px 6px}
+.experience-points{grid-template-columns:1fr}
+.photo-slots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.photo-slot{min-width:65%;scroll-snap-align:start}
+.real-work-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.real-work-card img{height:125px}
+.real-work-card figcaption{padding:9px 10px;font-size:.85rem}
+.section{padding:68px 0}
+.section-head{display:block}
+.section-head p{margin-top:16px}
+.cards,.steps,.contact-box{grid-template-columns:1fr}
+.service-promos{grid-template-columns:1fr}
+.cta{padding:32px;display:block}
+.cta .btn{margin-top:24px;width:100%}
+.footer-grid{grid-template-columns:1fr}
+.page-hero{padding:60px 0}
+}
+
+/* Focused call landing page */
+.lead-page{background:#f6f8fa}
+.lead-header{background:rgba(7,23,41,.98);color:#fff;border-bottom:1px solid rgba(255,255,255,.1)}
+.lead-nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.lead-hero{color:#fff;background:linear-gradient(90deg,rgba(3,15,28,.98),rgba(3,15,28,.86) 52%,rgba(3,15,28,.35)),url('../assets/roadside-hero.webp') center/cover no-repeat;padding:76px 0}
+.lead-hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:44px;align-items:center}
+.lead-copy h1{font-size:clamp(2.8rem,6vw,5.35rem);max-width:760px}
+.lead-copy>p{font-size:1.2rem;max-width:670px;color:#dce7ef;margin:24px 0 30px}
+.lead-actions{display:flex;gap:13px;flex-wrap:wrap}
+.lead-call{font-size:1.05rem;padding:16px 24px}
+.lead-location{padding:16px 24px}
+.lead-trust{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.lead-trust span{border:1px solid rgba(255,255,255,.28);background:rgba(7,23,41,.52);border-radius:999px;padding:7px 12px;font-weight:750;font-size:.88rem}
+.lead-trust span:before{content:'✓';color:var(--amber);margin-right:7px}
+.lead-card{background:#fff;color:var(--ink);border-radius:26px;padding:34px;box-shadow:0 22px 65px rgba(0,0,0,.3)}
+.lead-card-label{color:#9a5c00;font-weight:900;text-transform:uppercase;letter-spacing:.11em;font-size:.74rem}
+.lead-card h2{font-size:2.35rem;margin:12px 0 16px}
+.lead-card p{color:var(--muted);margin:0 0 22px}
+.lead-card .btn{width:100%;font-size:1.1rem}
+.lead-card small{display:block;text-align:center;color:var(--muted);margin-top:10px}
+.lead-services{background:#f6f8fa}
+.lead-service-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.lead-service-grid article{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px 20px;box-shadow:0 7px 22px rgba(7,23,41,.05)}
+.lead-service-grid article>span{display:grid;place-items:center;width:44px;height:44px;border-radius:13px;background:#fff3d9;color:#8e5500;font-size:1.2rem;margin-bottom:18px}
+.lead-service-grid h3{font-size:1.12rem}
+.lead-service-grid p{color:var(--muted);font-size:.92rem;margin:10px 0 0}
+.lead-proof{background:#fff}
+.lead-proof-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:center}
+.lead-proof h2{display:flex;align-items:center;gap:14px}
+.lead-proof p{color:var(--muted)}
+.text-link{color:#8a5200;font-weight:850;text-underline-offset:4px}
+.lead-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.lead-steps div{border-left:4px solid var(--amber);background:#f6f8fa;border-radius:0 14px 14px 0;padding:20px}
+.lead-steps strong,.lead-steps span{display:block}
+.lead-steps span{color:var(--muted);font-size:.9rem;margin-top:5px}
+.lead-final{background:var(--navy);color:#fff}
+.lead-final-box{text-align:center}
+.lead-final-box p{color:#c8d5df;margin:14px 0 24px}
+.lead-final-box .lead-actions{justify-content:center}
+.lead-footer{background:#04101e;color:#bdcbd7;text-align:center;padding:28px 0 100px}
+@media(max-width:980px){.lead-hero-grid,.lead-proof-grid{grid-template-columns:1fr}.lead-service-grid{grid-template-columns:repeat(2,1fr)}.lead-card{max-width:620px}.lead-header-call{display:inline-flex!important}}
+@media(max-width:600px){.lead-nav{height:70px}.lead-header-call{font-size:.8rem;padding:10px 12px}.lead-hero{padding:56px 0;background-position:64% center}.lead-actions{display:grid}.lead-actions .btn{width:100%}.lead-service-grid,.lead-steps{grid-template-columns:1fr}.lead-section-head{display:block}.lead-card{padding:26px}.lead-card h2{font-size:2rem}.lead-footer{padding-bottom:96px}}
+@media(max-width:420px){.lead-header-call{display:none!important}}
+
+/* Clear service choices, real work and price guidance. */
+.help-chooser {padding:36px 0;background:#fff;}
+.help-chooser h2 {font-size:clamp(1.55rem,3vw,2.25rem);margin:8px 0 20px;}
+.help-options {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;}
+.help-options a {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px;border:1px solid #d8e0e7;border-radius:12px;background:#f5f8fa;color:#10283f;font-weight:750;text-decoration:none;min-height:76px;}
+.help-options a:hover,.help-options a:focus-visible {border-color:#be7c00;background:#fff4dc;}
+.estimate-note {font-size:1rem!important;max-width:44rem;font-weight:600;}
+.quote-section .faq {max-width:850px;margin-top:28px;}
+.quote-section .btn {max-width:100%;white-space:normal;text-align:center;}
+.job-feature {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:36px;}
+.job-feature img {width:100%;height:360px;object-fit:cover;border-radius:18px;}
+.job-feature h2 {font-size:clamp(1.6rem,3vw,2.5rem);}
+@media(max-width:700px){.help-options{grid-template-columns:repeat(2,minmax(0,1fr));}.help-options a{padding:16px;font-size:1rem;}.job-feature{grid-template-columns:1fr;gap:24px;}.job-feature img{height:300px;}.quote-section .btn{width:100%;}}
+/* Keep the main action visible without a long headline filling the first screen. */
+.hero h1 {font-size:clamp(2.1rem,4.3vw,3.65rem);line-height:1.08;max-width:680px;}
+.hero-content {padding:54px 0 60px;}
+.hero {min-height:570px;}
+.hero-estimate {font-size:1rem;color:#ffda8a;margin:12px 0 18px;}
+@media(max-width:700px){.hero{min-height:0;}.hero-content{padding:32px 0 38px;}.hero h1{font-size:clamp(2rem,8.5vw,2.7rem);}.hero-services{font-size:1rem;}.hero-actions{gap:12px;}}
+.page-hero h1 {font-size:clamp(2rem,4.3vw,3.4rem);line-height:1.12;}
+.page-hero {padding:48px 0;}
+@media(max-width:700px){.page-hero{padding:30px 0;}.page-hero h1{font-size:clamp(1.9rem,8vw,2.5rem);}}
+.ai-service-description{display:block;padding:0 16px 18px;font-size:.95rem;line-height:1.5;font-weight:400;}
+.ai-service-gallery .photo-slot{display:block;height:100%;}
+.ai-service-gallery .photo-slot img{aspect-ratio:3/2;object-fit:cover;}
+.ai-service-gallery .photo-slot img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;}
+#service-illustrations{scroll-margin-top:100px;}
+.breadcrumbs{padding-top:18px;padding-bottom:18px;font-size:.88rem;line-height:1.5;color:#526375;}
+.breadcrumbs a{color:#233f59;text-underline-offset:3px;}
+.breadcrumbs span[aria-current]{overflow-wrap:anywhere;}
+/* Higher contrast for small labels and step numbers flagged by Lighthouse. */
+.kicker{color:#875000;}
+.section-dark .kicker{color:#ffd36a;}
+.step-num{color:#ffc45a;}
+
+/* Exact business identity remains readable above the fold on every landing page. */
+.brand{flex-direction:column;justify-content:center;flex-shrink:0;gap:0}
+.brand-logo{width:170px;height:48px}
+.brand .brand-name{display:block;color:#fff;font-size:13px;font-weight:800;line-height:18px;white-space:nowrap;letter-spacing:0;text-transform:none}
+@media(max-width:600px){.brand-logo{width:150px;height:40px}.brand .brand-name{font-size:12px;line-height:16px}}
+</style>
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Asistencia vial en Dallas y DFW | Zain Auto Service</title><meta name="description" content="Asistencia vial móvil en Dallas y DFW: arranque, cambio de llanta, apertura de vehículos, combustible e instalación de baterías. Llama al (903) 257-4484.">
+<meta name="robots" content="index,follow"><link rel="canonical" href="https://www.zainautoservicellc.com/es/">
+<link rel="alternate" hreflang="en" href="https://www.zainautoservicellc.com/"><link rel="alternate" hreflang="es" href="https://www.zainautoservicellc.com/es/"><link rel="alternate" hreflang="x-default" href="https://www.zainautoservicellc.com/">
+<link rel="icon" href="../assets/zain-monogram-icon.png">
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18268959473"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','AW-18268959473');</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","url":"https://www.zainautoservicellc.com/es/","name":"Asistencia vial en Dallas y DFW | Zain Auto Service","inLanguage":"es","about":{"@id":"https://www.zainautoservicellc.com/#business"},"description":"Asistencia vial móvil en Dallas y DFW: arranque, cambio de llanta, apertura de vehículos, combustible e instalación de baterías. Llama al (903) 257-4484."}</script><script defer src="../call-tracking.js"></script>
+<link rel="stylesheet" href="../quick-request.css">
+<link rel="stylesheet" href="../site-polish.css?v=phone-layout-2">
+<link rel="stylesheet" href="../theme-preview.css?v=service-prices-20261121">
+<meta property="og:title" content="Asistencia vial en Dallas y DFW | Zain Auto Service"><meta property="og:description" content="Asistencia vial móvil en Dallas y DFW: arranque, cambio de llanta, apertura de vehículos, combustible e instalación de baterías. Llama al (903) 257-4484."><meta property="og:url" content="https://www.zainautoservicellc.com/es/"><meta property="og:type" content="website"><meta property="og:site_name" content="Zain Auto Service LLC"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Asistencia vial en Dallas y DFW | Zain Auto Service"><meta name="twitter:description" content="Asistencia vial móvil en Dallas y DFW: arranque, cambio de llanta, apertura de vehículos, combustible e instalación de baterías. Llama al (903) 257-4484."></head><body class="trust-page">
+<div class="topbar">Asistencia vial las 24 horas en Dallas–Fort Worth</div>
+<header class="header"><nav class="wrap nav" aria-label="Navegación principal"><a class="brand" href="/es/" aria-label="Inicio de Zain Auto Service LLC"><img class="brand-logo" src="../assets/zain-navy-silver-logo-400.webp" width="190" height="62" alt="Zain Auto Service LLC"><span class="brand-name">Zain Auto Service LLC</span></a><a class="language-switch language-switch-mobile" href="../" data-language-choice="en" lang="en" hreflang="en">English</a><button class="menu-btn" aria-label="Abrir menú" aria-expanded="false">☰</button><div class="nav-links"><a href="/es/">Inicio</a><a href="services">Servicios</a><a href="service-area">Áreas</a><a href="about">Nosotros</a><a href="contact">Contacto</a><a class="language-switch" href="../" data-language-choice="en" lang="en" hreflang="en">English</a></div><a class="btn btn-primary" href="tel:+19032574484">Llamar (903) 257-4484</a></nav></header>
+<main><section class="hero"><div class="wrap"><div class="hero-content"><span class="eyebrow">Zain Auto Service LLC</span><h1>Asistencia vial móvil en Dallas y DFW</h1><p class="hero-services"><a href="flat-tire-change">Cambio de llanta</a> <span>·</span> <a href="jump-start-service">Arranque con cables</a> <span>·</span> <a href="car-lockout-service">Apertura de vehículo</a> <span>·</span> <a href="fuel-delivery">Entrega de combustible</a> <span>·</span> <a href="battery-installation">Instalación de baterías</a></p><p class="hero-intro">Ayuda móvil directamente donde está tu vehículo. Llámanos con los datos de tu auto para confirmar el servicio y la disponibilidad.</p><p class="hero-estimate">Consulta precio y llegada estimada según tu ubicación.</p><div class="service-starting-price"><p><strong>Precios iniciales cerca del aeropuerto DFW</strong></p><p><a href="battery-installation">Cambio de batería e instalación desde $249</a> · <a href="jump-start-service">Arranque de batería desde $65</a> · <a href="flat-tire-change">Cambio de llanta de repuesto desde $75</a> · <a href="car-lockout-service">Apertura de auto desde $65</a> · <a href="fuel-delivery">Entrega de combustible desde $75</a></p><p>Confirma el total para tu vehículo y ubicación antes del envío.</p></div><div class="hero-actions"><a class="btn btn-primary" href="tel:+19032574484">☎ Llamar ahora — (903) 257-4484</a><a class="btn btn-outline" href="sms:+19032574484">⌖ Enviar mi ubicación</a></div><p class="location-hint"><strong>¿No sabes exactamente dónde estás?</strong> Toca Enviar mi ubicación, permite el acceso y envíanos el mensaje preparado con tu ubicación en el mapa.</p></div></div></section>
+<section class="section help-chooser" id="choose-help"><div class="wrap"><div class="kicker">Ayuda en tu ubicación</div><h2>¿Qué le pasó a tu auto?</h2><div class="help-options"><a href="flat-tire-change">Llanta desinflada<span aria-hidden="true"> →</span></a><a href="jump-start-service">No enciende<span aria-hidden="true"> →</span></a><a href="car-lockout-service">Llaves adentro<span aria-hidden="true"> →</span></a><a href="fuel-delivery">Sin combustible<span aria-hidden="true"> →</span></a></div></div></section><div class="proof-strip"><div class="wrap proof-strip-inner"><span>Más de 10 años de experiencia</span><span>★ Reseñas de 5 estrellas</span><span>Servicio local en DFW</span><span>Equipo profesional</span></div></div><section class="section ai-service-gallery" id="service-illustrations"><div class="wrap"><div class="section-head"><div><div class="kicker">Nuestros servicios</div><h2>Ayuda móvil para tu vehículo</h2></div><p>Elige el servicio y llama para consultar precio y disponibilidad.</p></div><div class="photo-slots"><a class="photo-slot" href="battery-installation"><img src="../assets/ai-battery-installation.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Instalación de baterías — ilustración generada con IA" srcset="../assets/ai-battery-installation-400.webp 400w, ../assets/ai-battery-installation-480.webp 480w, ../assets/ai-battery-installation-800.webp 800w, ../assets/ai-battery-installation-1200.webp 1200w, ../assets/ai-battery-installation.webp 1536w" sizes="(max-width: 620px) 65vw, (max-width: 1000px) 30vw, 230px"><strong>Instalación de baterías</strong><span class="ai-service-description">Instalación móvil de baterías a precios accesibles. Llama con los datos de tu vehículo para confirmar compatibilidad, disponibilidad y precio.</span></a><a class="photo-slot" href="jump-start-service"><img src="../assets/ai-jump-start.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Arranque de batería — ilustración generada con IA" srcset="../assets/ai-jump-start-400.webp 400w, ../assets/ai-jump-start-480.webp 480w, ../assets/ai-jump-start-800.webp 800w, ../assets/ai-jump-start-1200.webp 1200w, ../assets/ai-jump-start.webp 1536w" sizes="(max-width: 620px) 65vw, (max-width: 1000px) 30vw, 230px"><strong>Arranque de batería</strong><span class="ai-service-description">Ayuda móvil cuando la batería de tu vehículo está descargada.</span></a><a class="photo-slot" href="flat-tire-change"><img src="../assets/ai-tire-change.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Cambio de llanta — ilustración generada con IA" srcset="../assets/ai-tire-change-400.webp 400w, ../assets/ai-tire-change-480.webp 480w, ../assets/ai-tire-change-800.webp 800w, ../assets/ai-tire-change-1200.webp 1200w, ../assets/ai-tire-change.webp 1536w" sizes="(max-width: 620px) 65vw, (max-width: 1000px) 30vw, 230px"><strong>Cambio de llanta</strong><span class="ai-service-description">Instalación de la llanta de repuesto utilizable de tu vehículo.</span></a><a class="photo-slot" href="car-lockout-service"><img src="../assets/ai-car-lockout.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Apertura de vehículo — ilustración generada con IA" srcset="../assets/ai-car-lockout-400.webp 400w, ../assets/ai-car-lockout-480.webp 480w, ../assets/ai-car-lockout-800.webp 800w, ../assets/ai-car-lockout-1200.webp 1200w, ../assets/ai-car-lockout.webp 1536w" sizes="(max-width: 620px) 65vw, (max-width: 1000px) 30vw, 230px"><strong>Apertura de vehículo</strong><span class="ai-service-description">Ayuda para abrir tu vehículo cuando las llaves quedaron adentro.</span></a><a class="photo-slot" href="fuel-delivery"><img src="../assets/ai-fuel-delivery.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Entrega de combustible — ilustración generada con IA" srcset="../assets/ai-fuel-delivery-400.webp 400w, ../assets/ai-fuel-delivery-480.webp 480w, ../assets/ai-fuel-delivery-800.webp 800w, ../assets/ai-fuel-delivery-1200.webp 1200w, ../assets/ai-fuel-delivery.webp 1536w" sizes="(max-width: 620px) 65vw, (max-width: 1000px) 30vw, 230px"><strong>Entrega de combustible</strong><span class="ai-service-description">Entrega de combustible de emergencia en un lugar accesible.</span></a></div><p class="image-disclosure">Imágenes ilustrativas generadas con inteligencia artificial; no muestran vehículos ni trabajos de clientes reales.</p></div></section>
+<section class="section trust-section"><div class="wrap"><div class="trust-heading"><div class="kicker">Servicio vial local</div><h2>Más de 10 años de experiencia vial</h2><p>Durante más de 10 años, Zain Auto Service LLC ha ayudado a conductores con asistencia vial confiable. Nuestro equipo experimentado se compromete a ofrecer un servicio profesional y a tratar con cuidado a cada persona y vehículo.</p></div><ul class="experience-points"><li>Más de 10 años de experiencia</li><li>Equipo profesional y experimentado</li><li>Servicio local en Dallas–Fort Worth</li><li>Reseñas de clientes con 5 estrellas</li></ul></div></section>
+<section class="section section-soft"><div class="wrap"><div class="section-head"><div><div class="kicker">Servicios</div><h2>Ayuda cuando tu auto se detiene</h2></div><p>Cuéntanos el problema, los datos de tu vehículo y dónde te encuentras para confirmar la disponibilidad.</p></div><div class="cards spanish-service-cards"><article class="card"><h3><a href="flat-tire-change">Cambio de llanta</a></h3><p>Instalamos tu llanta de repuesto utilizable donde esté tu vehículo.</p></article><article class="card"><h3><a href="jump-start-service">Arranque con cables</a></h3><p>Ayuda móvil para un vehículo cuya batería se descargó.</p></article><article class="card"><h3><a href="battery-installation">Instalación de baterías</a></h3><p>Instalación móvil de baterías a precios accesibles. Confirma compatibilidad y precio antes del servicio.</p></article><article class="card"><h3><a href="car-lockout-service">Apertura de vehículo</a></h3><p>Ayuda cuando las llaves quedaron dentro del auto.</p></article><article class="card"><h3><a href="fuel-delivery">Entrega de combustible</a></h3><p>Combustible de emergencia cuando te quedas sin gasolina.</p></article></div></div></section>
+<section class="section "><div class="wrap"><div class="section-head"><div><div class="kicker">Por qué elegirnos</div><h2>Ayuda directa y trato profesional</h2></div><p>Asistencia vial local para conductores en DFW y comunidades cercanas.</p></div><div class="cards choose-cards"><article class="card"><h3>Experiencia</h3><p>Más de 10 años ayudando en emergencias viales comunes.</p></article><article class="card"><h3>Servicio local</h3><p>Atendemos Dallas–Fort Worth y comunidades cercanas.</p></article><article class="card"><h3>Cuidado del vehículo</h3><p>Tratamos a las personas y los vehículos con profesionalismo.</p></article><article class="card"><h3>Contacto directo</h3><p>Llámanos para confirmar el servicio y la disponibilidad.</p></article></div></div></section>
+<section class="section "><div class="wrap"><div class="section-head"><div><div class="kicker">Nuestros servicios</div><h2>Asistencia vial en DFW</h2></div></div><div class="photo-slots"><a class="photo-slot" href="flat-tire-change"><img src="../assets/ai-tire-change.webp" loading="lazy" alt="Imagen ilustrativa de cambio de llanta" srcset="../assets/ai-tire-change-400.webp 400w, ../assets/ai-tire-change-480.webp 480w, ../assets/ai-tire-change-800.webp 800w, ../assets/ai-tire-change-1200.webp 1200w, ../assets/ai-tire-change.webp 1536w" sizes="(max-width: 620px) 65vw, (max-width: 1000px) 30vw, 230px"><strong>Cambio de llanta</strong></a><a class="photo-slot" href="jump-start-service"><img src="../assets/ai-jump-start.webp" loading="lazy" alt="Imagen ilustrativa de arranque con cables" srcset="../assets/ai-jump-start-400.webp 400w, ../assets/ai-jump-start-480.webp 480w, ../assets/ai-jump-start-800.webp 800w, ../assets/ai-jump-start-1200.webp 1200w, ../assets/ai-jump-start.webp 1536w" sizes="(max-width: 620px) 65vw, (max-width: 1000px) 30vw, 230px"><strong>Arranque con cables</strong></a><a class="photo-slot" href="car-lockout-service"><img src="../assets/ai-car-lockout.webp" loading="lazy" alt="Imagen ilustrativa de apertura de vehículo" srcset="../assets/ai-car-lockout-400.webp 400w, ../assets/ai-car-lockout-480.webp 480w, ../assets/ai-car-lockout-800.webp 800w, ../assets/ai-car-lockout-1200.webp 1200w, ../assets/ai-car-lockout.webp 1536w" sizes="(max-width: 620px) 65vw, (max-width: 1000px) 30vw, 230px"><strong>Apertura de vehículo</strong></a><a class="photo-slot" href="battery-installation"><img src="../assets/ai-battery-installation.webp" loading="lazy" alt="Imagen ilustrativa de servicio de batería" srcset="../assets/ai-battery-installation-400.webp 400w, ../assets/ai-battery-installation-480.webp 480w, ../assets/ai-battery-installation-800.webp 800w, ../assets/ai-battery-installation-1200.webp 1200w, ../assets/ai-battery-installation.webp 1536w" sizes="(max-width: 620px) 65vw, (max-width: 1000px) 30vw, 230px"><strong>Servicio de batería</strong></a><a class="photo-slot" href="fuel-delivery"><img src="../assets/ai-fuel-delivery.webp" loading="lazy" alt="Imagen ilustrativa de entrega de combustible" srcset="../assets/ai-fuel-delivery-400.webp 400w, ../assets/ai-fuel-delivery-480.webp 480w, ../assets/ai-fuel-delivery-800.webp 800w, ../assets/ai-fuel-delivery-1200.webp 1200w, ../assets/ai-fuel-delivery.webp 1536w" sizes="(max-width: 620px) 65vw, (max-width: 1000px) 30vw, 230px"><strong>Entrega de combustible</strong></a></div><p class="image-disclosure">Imágenes ilustrativas de los tipos de servicio; no representan trabajos específicos realizados para clientes.</p></div></section>
+
+<section class="section "><div class="wrap"><div class="section-head"><div><div class="kicker">Opiniones en Google</div><h2>La opinión de nuestros clientes</h2></div><p>Consulta las reseñas reales y la calificación actual en nuestro perfil de Google.</p></div><a class="btn btn-primary" href="https://maps.app.goo.gl/FHuujQhDcZmoX7CHA?g_st=ic" target="_blank" rel="noopener">Leer reseñas en Google</a></div></section>
+<section class="section section-dark"><div class="wrap"><div class="section-head"><div><div class="kicker" style="color:#ffbf48">Cómo funciona</div><h2>Tres pasos para solicitar ayuda</h2></div></div><div class="steps"><article class="step"><div class="step-num">01</div><h3>Llama o envía tu ubicación</h3><p>Dinos qué pasó y dónde está tu auto.</p></article><article class="step"><div class="step-num">02</div><h3>Confirma el servicio</h3><p>Confirmamos la ayuda que necesitas y la disponibilidad.</p></article><article class="step"><div class="step-num">03</div><h3>Vamos a tu ubicación</h3><p>Un profesional llega al lugar y realiza el servicio acordado.</p></article></div><div class="steps-action"><a class="btn btn-primary" href="tel:+19032574484">☎ Llamar ahora — (903) 257-4484</a></div></div></section>
+<section class="section "><div class="wrap"><div class="area-grid"><div><div class="kicker">Cobertura local</div><h2>Dallas, Fort Worth y comunidades cercanas</h2><p>Comparte tu ubicación para confirmar si podemos atenderte.</p><div class="cities"><a class="city" href="roadside-assistance-dallas">Dallas</a><a class="city" href="roadside-assistance-fort-worth">Fort Worth</a><a class="city" href="roadside-assistance-arlington">Arlington</a><a class="city" href="roadside-assistance-irving">Irving</a><a class="city" href="roadside-assistance-grand-prairie">Grand Prairie</a><a class="city" href="roadside-assistance-plano">Plano</a><a class="city" href="roadside-assistance-garland">Garland</a><a class="city" href="roadside-assistance-grapevine">Grapevine</a><a class="city" href="roadside-assistance-carrollton">Carrollton</a><a class="city" href="roadside-assistance-flower-mound">Flower Mound</a><a class="city" href="roadside-assistance-dfw-airport">Aeropuerto DFW</a><a class="city" href="roadside-assistance-coppell">Coppell</a><a class="city" href="roadside-assistance-hurst">Hurst</a><a class="city" href="roadside-assistance-lewisville">Lewisville</a></div></div><div class="area-panel"><h2>¿Necesitas ayuda?</h2><p>Ten a mano tu ubicación, la marca y el modelo del vehículo.</p><a class="btn btn-primary" href="tel:+19032574484">☎ Llamar ahora — (903) 257-4484</a></div></div></div></section><section class="section section-soft quote-section" id="price-and-arrival"><div class="wrap"><div class="section-head"><div><div class="kicker">Antes de confirmar</div><h2>Consulta el precio y la llegada antes de solicitar ayuda</h2></div><p>Llama con tu ubicación, vehículo y servicio necesario. Consulta el precio y el tiempo estimado de llegada según tu ubicación antes de confirmar.</p></div><a class="btn btn-primary" href="tel:+19032574484">Llamar y consultar precio — (903) 257-4484</a><div class="faq"><details><summary>¿Cuánto cuesta la asistencia?</summary><p>El precio depende del servicio, el vehículo y la ubicación. Llama para consultar el precio de tu solicitud.</p></details><details><summary>¿Cuándo pueden llegar?</summary><p>La llegada depende de tu ubicación, el tránsito, el acceso y la disponibilidad. Consulta la estimación actual por teléfono.</p></details><details><summary>¿Qué debo tener listo?</summary><p>Envía la ubicación y los datos del vehículo. Para un cambio de llanta, confirma que tienes repuesto utilizable y llave de seguridad si se requiere.</p></details></div></div></section><section class="section"><div class="wrap"><h2>Cerca del Aeropuerto DFW</h2><div class="cities"><a class="city" href="roadside-assistance-euless">Euless</a><a class="city" href="roadside-assistance-bedford">Bedford</a></div></div></section><section class="section section-soft" id="driver-guides"><div class="wrap"><div class="section-head"><div><div class="kicker">Antes de solicitar ayuda</div><h2>Guías de asistencia vial</h2></div></div><div class="cards"><article class="card"><h3><a href="jump-start-or-battery-replacement">El auto no enciende: ¿arranque o batería nueva?</a></h3><p>Que un auto no encienda no significa automáticamente que necesite batería nueva. Primero describe lo que sucede y confirma qué servicio corresponde a tu situación.</p></article><article class="card"><h3><a href="mobile-battery-replacement-checklist">Qué preparar para un reemplazo de batería a domicilio</a></h3><p>Antes de pedir una batería a tu ubicación, confirma los datos del vehículo, qué batería necesita y qué incluye la cotización. La información correcta evita desplazamientos innecesarios y baterías incompatibles.</p></article><article class="card"><h3><a href="flat-tire-spare-tire-guide">Llanta ponchada: qué revisar antes de pedir un cambio</a></h3><p>Cambiar una llanta por el repuesto es distinto de comprar o reparar una llanta. Antes de pedir ayuda, confirma si tienes un repuesto utilizable y describe dónde está detenido el vehículo.</p></article></div></div></section></main>
+<footer class="footer"><div class="wrap"><div class="footer-grid"><div><h3>Zain Auto Service LLC</h3><p>Asistencia vial móvil en Dallas–Fort Worth.</p></div><div><h3>Servicios</h3><a href="flat-tire-change">Cambio de llanta</a><a href="jump-start-service">Arranque con cables</a><a href="battery-installation">Instalación de baterías</a><a href="car-lockout-service">Apertura de vehículo</a><a href="fuel-delivery">Entrega de combustible</a></div><div><h3>Contacto</h3><a href="tel:+19032574484">(903) 257-4484</a><a href="contact">Solicitar ayuda</a><a href="privacy">Privacidad</a></div></div><div class="legal">© <span data-year></span> Zain Auto Service LLC. La disponibilidad depende de la ubicación y la demanda actual.</div></div></footer>
+<div class="mobile-quick-actions" aria-label="Solicitar asistencia vial"><a class="btn btn-primary" href="tel:+19032574484">☎ Llamar ahora</a><a class="btn btn-location" href="sms:+19032574484">⌖ Enviar mi ubicación</a></div>
+<script src="../script.js?v=seo-contact-20261203"></script><script defer src="../quick-request.js?v=seo-contact-20261203"></script></body></html>
