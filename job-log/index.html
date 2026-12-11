@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#112c34">
+<link rel="apple-touch-icon" href="/job-log/icon-180.png">
+<link rel="manifest" href="/job-log/manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Zain Job Log">
+<title>Zain Auto Service | Job Log</title>
+<style>
+:root{font:16px system-ui,sans-serif;color:#142d34;background:#eef3f2}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0}
+header{background:#112c34;color:white;padding:24px 20px;border-bottom:4px solid #69dab0}
+header div,main{max-width:670px;margin:auto}
+header img{width:64px;height:64px;object-fit:contain;float:left;margin-right:14px;border-radius:10px;background:white;padding:4px}
+header div{min-height:64px}
+header strong{font-size:1.15rem} header p{margin:5px 0 0;color:#bce2d9}
+main{padding:18px 14px 40px}
+section,details{background:white;border:1px solid #d3e0df;border-radius:16px;padding:18px;margin-bottom:14px}
+h1,h2{margin:0 0 14px;line-height:1.2} h1{font-size:1.75rem}h2{font-size:1.15rem}
+label{display:block;font-weight:650;margin-bottom:12px}
+input,select,textarea,button{font:inherit}
+input:not([type=file]):not([type=checkbox]),select,textarea{display:block;width:100%;padding:11px;margin-top:5px;border:1px solid #9cb3b0;border-radius:8px;background:white;color:inherit}
+textarea{resize:vertical}
+button,.upload{border:0;border-radius:8px;padding:12px 15px;min-height:46px;background:#e4f0ed;color:#12362e;font-weight:700;cursor:pointer}
+button.primary{background:#135743;color:white;width:100%}
+button:disabled{opacity:.55;cursor:default}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.photos img,.record img{width:100%;max-height:310px;object-fit:contain;border-radius:8px;background:#eef3f2}
+.upload{display:flex;align-items:center;justify-content:center;text-align:center;position:relative;margin:0}
+.upload input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.upload:focus-within{outline:2px solid #135743}
+.agreement{display:flex;align-items:flex-start;gap:10px;padding:12px 0}
+.agreement input{width:22px;height:22px;flex:none;margin:1px 0 0}
+.policy p{margin:8px 0;line-height:1.45}
+.print-logo{width:65px!important;height:65px;object-fit:contain!important;background:white!important}
+canvas{display:block;width:100%;height:175px;border:1px solid #9cb3b0;border-radius:8px;touch-action:none;background:#fff}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+#status:empty{display:none}
+#status{padding:12px;background:#fff0c6;border-radius:8px}
+small,.muted{color:#4d6669}summary{font-weight:700;cursor:pointer}
+.record{overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<header><div><img src="/job-log/zain-logo.png" alt=""><strong>Zain Auto Service LLC</strong><p>Roadside assistance · Job log</p></div></header>
+<main>
+<p id="status" role="status"></p>
+<form id="job" inert>
+<section>
+<h1>New job</h1>
+<p id="draftStatus" class="muted" role="status">Checking for an unfinished job…</p>
+<div class="grid">
+<label>Invoice / Job #<input name="invoice" readonly></label>
+<label>Final total ($)<input name="total" type="number" inputmode="decimal" required min="0" step="0.01"></label>
+</div>
+<label>Customer name<input name="customer" required maxlength="120"></label>
+<label>Vehicle<input name="vehicle" placeholder="Year, make, model or plate" required maxlength="120"></label>
+<label>Service<select name="service" required>
+<option value="">Choose a service</option><option>Jump start</option><option>Car lockout</option><option>Flat tire / spare installation</option><option>Fuel delivery</option><option>Battery replacement</option><option>TPMS sensor replacement</option><option>Other roadside assistance</option>
+</select></label>
+<label>Service details (optional)<input name="scope" placeholder="Example: Install customer’s spare tire" maxlength="240"></label>
+<label>Work performed / technician notes<textarea name="notes" rows="2" maxlength="1000"></textarea></label>
+</section>
+<section>
+<h2>Job photos <small>(optional)</small></h2>
+<div class="grid photos">
+<div>
+<label class="upload" id="beforeUpload">Add before photo<input id="before" type="file" accept="image/*" capture="environment"></label>
+<p id="beforeCount" class="muted">0 of 3 before photos</p>
+<div id="beforePhotos"></div>
+</div>
+<div>
+<label class="upload" id="afterUpload">Add after photo<input id="after" type="file" accept="image/*" capture="environment"></label>
+<p id="afterCount" class="muted">0 of 3 after photos</p>
+<div id="afterPhotos"></div>
+</div>
+</div>
+</section>
+<div class="actions"><button type="button" id="saveDraft">Save draft</button></div>
+<button class="primary" id="finish">Finish job</button>
+</form>
+<section id="review" hidden>
+<h1>Service Agreement</h1>
+<p id="reviewSummary"></p>
+<div class="policy">
+<h2>Service Terms</h2>
+<p><strong>Vehicle condition.</strong> <span id="damagePolicy">Zain Auto Service LLC is not responsible for damage that existed before service or for damage after handoff caused by events unrelated to our work. Signing does not waive claims for damage caused by our work, including damage discovered after signing, or any rights under applicable law.</span></p>
+<p><strong>Refunds.</strong> <span id="refundPolicy">Completed services are final and are not refundable for a change of mind. We review billing errors, incomplete service, service problems, and applicable warranty claims. Refunds required by law still apply.</span></p>
+<p><strong>Billing and service concerns.</strong> <span id="disputePolicy">If you have a billing or service issue, please contact Zain Auto Service LLC with your job number so we can review it. Your legal rights and any rights you have with your card issuer remain available.</span></p>
+</div>
+<form id="sign">
+<h2>Customer Acknowledgment</h2>
+<label class="agreement"><input type="checkbox" name="accepted" required><span id="acknowledgment">I confirm that I received the listed service and agree to pay the final total shown. At handoff, I inspected the area serviced and found it in satisfactory condition, with no new visible damage. I have read and agree to the Service Terms.</span></label>
+<p id="signatureLabel"><strong>Sign with your finger</strong></p>
+<canvas id="signature" width="900" height="350" aria-labelledby="signatureLabel"></canvas>
+<div class="actions"><button type="button" id="clear">Clear signature</button><button type="button" id="back">Back to job</button></div>
+<button class="primary" id="save">Save signed job</button>
+</form>
+</section>
+<section id="history"><h2>Saved jobs</h2><p class="muted">Records stay in this browser. Download the signed agreement for your files or share a customer invoice on request.</p><div id="records"></div></section>
+</main>
+<script src="/job-log/invoice.js?v=full-signed-invoice"></script>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const job = byId('job');
+const sign = byId('sign');
+const canvas = byId('signature');
+const ink = canvas.getContext('2d');
+const photos = {before:[],after:[]};
+const photoLimit = 3;
+const loading = new Set();
+let signaturePresent = false;
+let pointer = null;
+let draft;
+let database;
+let draftWrite = 0;
+const currentDraftKey = 'current';
+const message = value => { byId('status').textContent = value; };
+const date = value => new Date(value).toLocaleString();
+const amount = value => new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(value);
+
+function assignInvoiceNumber() {
+  const day = new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Chicago'}).format(new Date()).replaceAll('-','');
+  const suffix = crypto.randomUUID().replaceAll('-','').slice(0,12).toUpperCase();
+  job.elements.invoice.value = 'ZAS-' + day + '-' + suffix;
+}
+
+function openDatabase() {
+  return new Promise((resolve,reject) => {
+    const request = indexedDB.open('zain-roadside',2);
+    request.onupgradeneeded = event => {
+      if (event.oldVersion < 1) request.result.createObjectStore('jobs',{keyPath:'id'});
+      request.result.createObjectStore('drafts');
+    };
+    request.onblocked = () => reject(new Error('Close other open copies of the app and reopen it.'));
+
+    request.onsuccess = () => {
+      request.result.onversionchange = () => request.result.close();
+      resolve(request.result);
+    };
+    request.onerror = () => reject(request.error);
+  });
+}
+
+function writeJob(record) {
+  return new Promise((resolve,reject) => {
+    const transaction = database.transaction(['jobs','drafts'],'readwrite');
+    transaction.oncomplete = resolve;
+    transaction.onabort = () => reject(transaction.error);
+    transaction.objectStore('jobs').add(record);
+    transaction.objectStore('drafts').delete(currentDraftKey);
+  });
+}
+
+function restoreDraft() {
+  return new Promise((resolve,reject) => {
+    const request = database.transaction('drafts').objectStore('drafts').get(currentDraftKey);
+    request.onerror = () => reject(request.error);
+    request.onsuccess = () => {
+      const saved = request.result;
+      if (saved) {
+        for (const [name,value] of Object.entries(saved.fields)) job.elements.namedItem(name).value = value;
+        for (const phase of Object.keys(phaseLabels)) {
+          photos[phase] = saved.photos[phase];
+          refreshPhotoGroup(phase);
+        }
+      }
+      resolve(Boolean(saved));
+    };
+  });
+}
+
+function saveDraft() {
+  const status = byId('draftStatus');
+  if (!database) {
+    status.textContent = 'Draft storage is unavailable. Keep this app open to keep your work.';
+    return;
+  }
+  const version = ++draftWrite;
+  status.textContent = 'Saving draft…';
+  const failed = () => {
+    if (version === draftWrite) status.textContent = 'Could not save the draft. Keep the app open and tap Save draft to retry.';
+  };
+  try {
+    const transaction = database.transaction('drafts','readwrite');
+    transaction.oncomplete = () => {
+      if (version === draftWrite) status.textContent = 'Draft saved on this device.';
+    };
+    transaction.onabort = failed;
+    transaction.objectStore('drafts').put({
+      fields:Object.fromEntries(new FormData(job)),
+      photos
+    },currentDraftKey);
+  } catch {
+    failed();
+  }
+}
+
+job.addEventListener('input',event => {
+  if (event.target.name) saveDraft();
+});
+byId('saveDraft').onclick = saveDraft;
+
+async function readPhoto(file) {
+  const url = URL.createObjectURL(file);
+  try {
+    const image = new Image();
+    image.src = url;
+    await image.decode();
+    const scale = Math.min(1,1600 / Math.max(image.naturalWidth,image.naturalHeight));
+    const copy = document.createElement('canvas');
+    copy.width = Math.max(1,Math.round(image.naturalWidth * scale));
+    copy.height = Math.max(1,Math.round(image.naturalHeight * scale));
+    copy.getContext('2d').drawImage(image,0,0,copy.width,copy.height);
+    return copy.toDataURL('image/jpeg',0.83);
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
+function refreshPhotoGroup(phase) {
+  const entries = photos[phase];
+  byId(phase + 'Count').textContent = entries.length + ' of ' + photoLimit + ' ' + phase + ' photos';
+  byId(phase + 'Upload').hidden = entries.length >= photoLimit;
+  const list = byId(phase + 'Photos');
+  list.replaceChildren();
+  entries.forEach((entry,index) => {
+    photo(list,phaseLabels[phase] + ' ' + (index+1),entry.data);
+    const remove = addText(list,'button','Remove');
+    remove.type = 'button';
+    remove.setAttribute('aria-label','Remove ' + phase + ' photo ' + (index+1));
+    remove.onclick = () => {
+      entries.splice(index,1);
+      refreshPhotoGroup(phase);
+      saveDraft();
+    };
+  });
+}
+
+for (const phase of Object.keys(phaseLabels)) {
+  const input = byId(phase);
+  input.addEventListener('change',async () => {
+    const file = input.files[0];
+    if (!file || photos[phase].length >= photoLimit || loading.has(phase)) return;
+    loading.add(phase);
+    input.disabled = true;
+    byId('finish').disabled = true;
+    const added = new Date().toISOString();
+    try {
+      const data = await readPhoto(file);
+      photos[phase].push({data,added});
+      refreshPhotoGroup(phase);
+      saveDraft();
+      message('');
+    } catch {
+      message('Could not open this photo. Try taking it again or selecting a JPEG.');
+    } finally {
+      input.value = '';
+      input.disabled = false;
+      loading.delete(phase);
+      byId('finish').disabled = loading.size > 0;
+    }
+  });
+}
+
+function clearSignature() {
+  ink.clearRect(0,0,canvas.width,canvas.height);
+  signaturePresent = false;
+  pointer = null;
+}
+
+function position(event) {
+  const rect = canvas.getBoundingClientRect();
+  return [(event.clientX-rect.left)*canvas.width/rect.width,
+          (event.clientY-rect.top)*canvas.height/rect.height];
+}
+
+canvas.addEventListener('pointerdown',event => {
+  if (pointer !== null || event.button !== 0) return;
+  pointer = event.pointerId;
+  canvas.setPointerCapture(pointer);
+  ink.beginPath();
+  ink.moveTo(...position(event));
+});
+canvas.addEventListener('pointermove',event => {
+  if (event.pointerId !== pointer) return;
+  ink.lineTo(...position(event));
+  ink.strokeStyle = '#112c34';
+  ink.lineWidth = 5;
+  ink.lineCap = 'round';
+  ink.lineJoin = 'round';
+  ink.stroke();
+  signaturePresent = true;
+});
+for (const eventName of ['pointerup','pointercancel','lostpointercapture']) {
+  canvas.addEventListener(eventName,event => {
+    if (event.pointerId === pointer) pointer = null;
+  });
+}
+byId('clear').onclick = clearSignature;
+
+function jobDetails() {
+  const details = Object.fromEntries(new FormData(job));
+  for (const field of ['invoice','customer','vehicle','scope','notes']) details[field] = details[field].trim();
+  return details;
+}
+
+function describeJob(details,label) {
+  return [
+    'Job ' + details.invoice, details.customer, details.vehicle,
+    details.service, details.scope, label + ' ' + amount(details.total)
+  ].filter(Boolean).join(' · ');
+}
+
+job.addEventListener('submit',event => {
+  event.preventDefault();
+  if (loading.size) return;
+  const details = jobDetails();
+  if (!details.customer || !details.vehicle) {
+    message('Enter the customer name and vehicle before finishing.');
+    return;
+  }
+  draft = details;
+  byId('reviewSummary').textContent = describeJob(draft,'Final total');
+  job.hidden = true;
+  byId('history').hidden = true;
+  sign.reset();
+  clearSignature();
+  message('');
+  byId('review').hidden = false;
+  window.scrollTo(0,0);
+});
+
+byId('back').onclick = () => {
+  byId('review').hidden = true;
+  job.hidden = false;
+  byId('history').hidden = false;
+  message('');
+};
+
+function addText(parent,tag,value) {
+  const node = document.createElement(tag);
+  node.textContent = value;
+  parent.append(node);
+  return node;
+}
+
+function photo(parent,label,data) {
+  const figure = document.createElement('div');
+  addText(figure,'p',label);
+  const pic = document.createElement('img');
+  pic.src = data;
+  pic.alt = label;
+  figure.append(pic);
+  parent.append(figure);
+}
+
+function renderRecord(record) {
+  const box = document.createElement('details');
+  box.className = 'record';
+  addText(box,'summary',record.invoice + ' · ' + record.service + ' · ' + amount(record.total));
+  const body = document.createElement('div');
+  box.append(body);
+  const logo = document.createElement('img');
+  logo.src = '/zain-logo.png';
+  logo.alt = '';
+  logo.className = 'print-logo';
+  body.append(logo);
+  addText(body,'h2','Signed Service Agreement');
+  addText(body,'p','Job ' + record.invoice + ' · Signed ' + date(record.signed));
+  addText(body,'p',record.customer + ' · ' + record.vehicle);
+  addText(body,'p',record.service + ' · Final total ' + amount(record.total));
+  if (record.scope) addText(body,'p','Service details: ' + record.scope);
+  if (record.approval) {
+    addText(body,'h2','Service and price approval');
+    addText(body,'p',describeJob(record.approval,'Approved total') + ' · ' + date(record.approval.at));
+    addText(body,'p',record.approval.terms);
+  }
+  if (record.notes) addText(body,'p','Work notes: ' + record.notes);
+  if (record.acknowledgment) {
+    addText(body,'h2','Service Terms');
+    if (record.damagePolicy) addText(body,'p','Vehicle condition. ' + record.damagePolicy);
+    addText(body,'p','Refunds. ' + record.refundPolicy);
+    addText(body,'p','Billing and service concerns. ' + record.disputePolicy);
+    addText(body,'h2','Customer Acknowledgment');
+    if (record.inspection) addText(body,'p',record.inspection);
+    addText(body,'p',record.acknowledgment);
+  } else {
+    addText(body,'p','I acknowledge that I received the service described above and reviewed the final amount shown.');
+    addText(body,'p',record.condition);
+    if (record.concerns) addText(body,'p','Customer concerns: ' + record.concerns);
+  }
+  const grid = document.createElement('div');
+  grid.className = 'grid';
+  body.append(grid);
+  for (const entry of invoicePhotos(record)) {
+    photo(grid,entry.label + ' · Added ' + date(entry.added),entry.data);
+  }
+  photo(body,'Customer signature',record.signature);
+  const agreementButton = addText(box,'button','Download signed agreement');
+  const invoiceButton = addText(box,'button','Share customer invoice');
+  const shareStatus = addText(box,'p','');
+  shareStatus.setAttribute('role','status');
+
+  function configureExport(button,kind,share) {
+    let file;
+    let preparing;
+    function prepare() {
+      if (file || preparing) return;
+      button.disabled = true;
+      preparing = makeInvoice(record,date,amount,kind).then(result => {
+        file = result;
+      }).catch(() => {
+        shareStatus.textContent = 'Could not prepare PDF. Tap the button to retry.';
+      }).finally(() => {
+        button.disabled = false;
+        preparing = null;
+      });
+    }
+    box.addEventListener('toggle',() => { if (box.open) prepare(); });
+    button.onclick = () => {
+      shareStatus.textContent = '';
+      if (!file) {
+        prepare();
+        return;
+      }
+      const payload = {files:[file]};
+      if (share && navigator.share && navigator.canShare?.(payload)) {
+        navigator.share(payload).catch(error => {
+          if (error.name !== 'AbortError') download();
+        });
+        return;
+      }
+      download();
+    };
+    function download() {
+      const url = URL.createObjectURL(file);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = file.name;
+      document.body.append(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url),60000);
+      shareStatus.textContent = share ? 'Invoice downloaded. Attach it to a text or email.' : 'Signed agreement downloaded.';
+    }
+  }
+  configureExport(agreementButton,'agreement',false);
+  configureExport(invoiceButton,'invoice',true);
+  return box;
+}
+
+async function refreshRecords() {
+  const request = database.transaction('jobs').objectStore('jobs').getAll();
+  await new Promise((resolve,reject) => {
+    request.onsuccess = resolve;
+    request.onerror = () => reject(request.error);
+  });
+  const list = byId('records');
+  list.replaceChildren();
+  for (const record of request.result.sort((a,b) => b.signed.localeCompare(a.signed))) {
+    list.append(renderRecord(record));
+  }
+  if (!list.children.length) addText(list,'p','No signed jobs yet.');
+}
+
+sign.addEventListener('submit',async event => {
+  event.preventDefault();
+  if (!signaturePresent) {
+    message('Ask the customer to sign before saving.');
+    return;
+  }
+  if (!database) {
+    message('Storage is unavailable. Open the app in Safari and keep this page open until the record is saved.');
+    return;
+  }
+  const button = byId('save');
+  button.disabled = true;
+  byId('back').disabled = true;
+  let record;
+  try {
+    record = {...draft,...photos,id:crypto.randomUUID(),
+      acknowledgment:byId('acknowledgment').textContent,
+      damagePolicy:byId('damagePolicy').textContent,
+      refundPolicy:byId('refundPolicy').textContent,
+      disputePolicy:byId('disputePolicy').textContent,
+      signed:new Date().toISOString(),signature:canvas.toDataURL()};
+    await writeJob(record);
+  } catch {
+    message('The signed job could not be saved. Keep this screen open and try again.');
+    return;
+  } finally {
+    button.disabled = false;
+    byId('back').disabled = false;
+  }
+  job.reset();
+  assignInvoiceNumber();
+  byId('draftStatus').textContent = 'Drafts save automatically on this device.';
+  for (const phase of Object.keys(phaseLabels)) {
+    photos[phase] = [];
+    refreshPhotoGroup(phase);
+  }
+  clearSignature();
+  byId('back').click();
+  const list = byId('records');
+  if (!list.querySelector('.record')) list.replaceChildren();
+  const saved = renderRecord(record);
+  saved.open = true;
+  list.prepend(saved);
+  message('Signed agreement saved. Download a copy for your records.');
+  saved.scrollIntoView({block:'start'});
+});
+
+assignInvoiceNumber();
+
+(async () => {
+  try {
+    database = await openDatabase();
+    const restored = await restoreDraft();
+    byId('draftStatus').textContent = restored ? 'Unfinished job restored.' : 'Drafts save automatically on this device.';
+    await refreshRecords();
+  } catch {
+    byId('draftStatus').textContent = 'Could not open saved jobs. If the app is open elsewhere, close that copy and reopen this one.';
+  } finally {
+    job.inert = false;
+  }
+})();
+</script>
+</body>
+</html>

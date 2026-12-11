@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123946">
+  <meta name="description" content="القرآن الكريم، مواقيت الصلاة، القبلة، الأذكار والسبحة في تطبيق عربي واحد.">
+  <title>رفيق الإيمان</title>
+  <link rel="preconnect" href="https://api.alquran.cloud">
+  <link rel="preconnect" href="https://cdn.islamic.network">
+  <link rel="preconnect" href="https://api.aladhan.com">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23102d34'/%3E%3Cpath d='M12 16q10-4 20 2 10-6 20-2v31q-10-4-20 2-10-6-20-2z' fill='none' stroke='%23d6b76e' stroke-width='3'/%3E%3Cpath d='M32 18v31' stroke='%23d6b76e' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./companion.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-icon" aria-hidden="true">☪</span><span>رفيق الإيمان</span></div>
+    <span class="top-note" id="hijriHead">القرآن وعبادتك اليومية</span>
+  </header>
+  <nav class="app-nav" aria-label="أقسام التطبيق">
+    <button data-view="home" class="active">⌂ <span>الرئيسية</span></button><button data-view="quran">۞ <span>القرآن</span></button><button data-view="prayer">◷ <span>الصلاة</span></button><button data-view="qibla">◈ <span>القبلة</span></button><button data-view="dhikr">✧ <span>الأذكار</span></button><button data-view="saved">♧ <span>المحفوظات</span></button>
+  </nav>
+  <section id="homeView" class="app-view home-view">
+    <div class="welcome"><p class="eyebrow">السلام عليكم ورحمة الله</p><h1>يومك مع القرآن</h1><p id="todayDate"></p></div>
+    <div class="home-cards"><div class="dash-card dark-card"><p>مواقيت اليوم · <span class="cityLabel">دالاس</span></p><h2>الصلاة</h2><div id="homePrayers">جارٍ تحميل المواقيت…</div><button data-go="prayer">كل المواقيت ←</button></div>
+    <div class="dash-card"><p class="eyebrow">تابع قراءتك</p><h2 id="continueTitle">سورة الفاتحة</h2><p>استأنف القراءة من حيث توقفت.</p><button class="primary" id="continueBtn">افتح المصحف ←</button></div></div>
+    <h2 class="section-title">استكشف</h2><div class="quick-grid"><button data-go="quran">۞ <strong>القرآن الكريم</strong><small>قراءة وتلاوة</small></button><button data-go="qibla">◈ <strong>اتجاه القبلة</strong><small>بحسب موقعك</small></button><button data-go="dhikr">✧ <strong>الأذكار والسبحة</strong><small>مساحة للذكر</small></button><button data-go="saved">♧ <strong>آيات محفوظة</strong><small>ارجع إليها</small></button></div>
+  </section>
+  <main class="layout app-view is-hidden" id="quranView">
+    <aside class="sidebar" aria-label="فهرس السور">
+      <div class="side-title"><h1>فهرس السور</h1><span id="surahCount">١١٤ سورة</span></div>
+      <label class="search-wrap"><span class="sr-only">ابحث عن سورة</span><input id="search" type="search" placeholder="ابحث باسم السورة أو رقمها…" autocomplete="off"></label>
+      <div id="surahList" class="surah-list" aria-live="polite"><p class="status">جارٍ تحميل الفهرس…</p></div>
+    </aside>
+    <section class="reader" aria-label="قراءة السورة">
+      <div class="reader-toolbar">
+        <div class="reader-heading"><span class="eyebrow" id="chapterNumber">السورة ١</span><h2 id="chapterTitle">سورة الفاتحة</h2><p id="chapterInfo">جارٍ تحميل الآيات…</p></div>
+        <div class="reader-actions">
+          <label class="size-control">حجم الخط <input id="fontSize" type="range" min="24" max="46" value="32" aria-label="حجم خط الآيات"></label>
+          <button id="playSurah" class="primary" type="button" disabled>▶ استمع للسورة</button>
+        </div>
+      </div>
+      <div class="quran-tools"><label>القارئ <select id="reciter"><option value="ar.alafasy">مشاري العفاسي</option><option value="ar.husary">محمود الحصري</option><option value="ar.minshawi">محمد المنشاوي</option></select></label><label>الترجمة <select id="translation"><option value="off">بدون ترجمة</option><option value="en.sahih">English</option></select></label></div>
+      <div id="message" class="message" role="status" hidden></div>
+      <article class="mushaf" id="mushaf" aria-live="polite"><p class="status">جارٍ تحميل القرآن الكريم…</p></article>
+      <div class="chapter-nav"><button id="prevSurah">السورة السابقة</button><button id="nextSurah">السورة التالية</button></div>
+      <footer class="reader-footer">النص والتلاوات عبر <a href="https://alquran.cloud/" target="_blank" rel="noopener noreferrer">Al Quran Cloud</a> · يتطلب الاتصال بالإنترنت</footer>
+    </section>
+  </main>
+  <section id="prayerView" class="app-view section-view is-hidden"><p class="eyebrow">عبادتك اليومية</p><h1>مواقيت الصلاة</h1><div class="two-col">
+    <div class="dash-card"><h2>الموقع</h2><p>استخدم موقع هاتفك أو أدخل مدينة وبلدًا. الموقع الافتراضي دالاس، الولايات المتحدة.</p><button class="primary" id="locate">استخدم موقعي الحالي</button><form id="cityForm" class="city-form"><label>المدينة<input id="city" value="Dallas" required></label><label>البلد<input id="country" value="United States" required></label><button>عرض المواقيت</button></form><label class="method">طريقة الحساب <select id="method"><option value="2">جمعية أمريكا الشمالية الإسلامية</option><option value="3">رابطة العالم الإسلامي</option><option value="4">أم القرى</option><option value="5">الهيئة المصرية</option></select></label><p id="locationNote" role="status"></p></div>
+    <div class="dash-card"><p class="eyebrow" id="prayerDate">مواقيت اليوم</p><h2 id="prayerCity">دالاس، الولايات المتحدة</h2><div id="prayerTimes">جارٍ تحميل المواقيت…</div><p class="fine">قد تختلف المواقيت قليلًا بحسب طريقة الحساب والمسجد المحلي.</p></div></div>
+  </section>
+  <section id="qiblaView" class="app-view section-view is-hidden"><p class="eyebrow">اتجاه مكة المكرمة</p><h1>القبلة</h1><div class="dash-card qibla-card"><p id="qiblaLocation">المرجع: دالاس، الولايات المتحدة</p><div class="compass"><span>شمال</span><div id="compassNeedle" class="needle">◆<small>القبلة</small></div></div><h2 id="qiblaDegrees">جارٍ الحساب…</h2><p id="compassHint">الاتجاه محسوب من الشمال الحقيقي. استخدم موقعك الحالي لدقة أفضل.</p><button class="primary" id="qiblaLocate">تحديث موقعي</button><button id="enableCompass">تفعيل بوصلة الهاتف</button><p class="fine">أبعد الهاتف عن المعادن، وقد تحتاج البوصلة إلى المعايرة.</p></div></section>
+  <section id="dhikrView" class="app-view section-view is-hidden"><p class="eyebrow">لحظة ذكر</p><h1>الأذكار والسبحة</h1><div class="two-col"><div class="dash-card tasbih"><h2>السبحة الإلكترونية</h2><select id="dhikrChoice" aria-label="اختر الذكر"><option>سُبْحَانَ اللَّهِ</option><option>الْحَمْدُ لِلَّهِ</option><option>اللَّهُ أَكْبَرُ</option><option>لَا إِلَٰهَ إِلَّا اللَّهُ</option><option>أَسْتَغْفِرُ اللَّهَ</option></select><button id="countButton" class="count-button"><span id="count">٠</span><small>اضغط للذكر</small></button><button id="resetCount">تصفير العداد</button><p class="fine">يُحفظ العداد على هذا الجهاز.</p></div><div class="dash-card dhikr-list"><h2>أذكار قصيرة</h2><div><strong>تسبيح</strong><p>سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</p></div><div><strong>استغفار</strong><p>أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ</p></div><div><strong>تهليل</strong><p>لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ</p></div><div><strong>صلاة على النبي ﷺ</strong><p>اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ</p></div></div></div></section>
+  <section id="savedView" class="app-view section-view is-hidden"><p class="eyebrow">على هذا الجهاز</p><h1>آياتك المحفوظة</h1><div class="dash-card" id="savedList"></div></section>
+  <footer class="app-footer">نص القرآن والتلاوات: <a href="https://alquran.cloud/" target="_blank" rel="noopener">Al Quran Cloud</a> · المواقيت والتاريخ الهجري: <a href="https://aladhan.com/" target="_blank" rel="noopener">AlAdhan</a> · البيانات المباشرة تحتاج إلى الإنترنت</footer>
+  <div class="player" id="player" hidden>
+    <div class="player-label"><span id="playingTitle">التلاوة</span><small id="playingReciter">مشاري راشد العفاسي</small></div>
+    <audio id="audio" controls preload="none" aria-label="مشغل التلاوة"></audio>
+    <button id="closePlayer" type="button" aria-label="إغلاق المشغل">×</button>
+  </div>
+</body>
+</html>
