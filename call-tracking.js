@@ -23,3 +23,37 @@
     }
   });
 })();
+
+// Microsoft Advertising website call-button clicks (not completed calls).
+// Separate from Google call forwarding; never change the telephone link.
+(function () {
+  var firstPath = (window.location.pathname.split('/')[1] || '').toLowerCase();
+  if (firstPath === 'job-log' || firstPath === 'quran') return;
+  if (navigator.globalPrivacyControl === true ||
+      ['1', 'yes'].includes(String(navigator.doNotTrack || window.doNotTrack || '').toLowerCase())) return;
+  if (window.zainMicrosoftCallTrackingInstalled) return;
+  window.zainMicrosoftCallTrackingInstalled = true;
+
+  var w = window, d = document, q = 'uetq';
+  w[q] = w[q] || [];
+  var options = { ti: '187306246', enableAutoSpaTracking: true, ts: Date.now() };
+  var script = d.createElement('script');
+  script.src = 'https://bat.bing.net/bat.js?ti=' + options.ti;
+  script.async = true;
+  script.onload = function () {
+    if (typeof w.UET !== 'function') return;
+    options.q = w[q];
+    w[q] = new w.UET(options);
+    w[q].push('pageLoad');
+    script.onload = null;
+  };
+  d.head.appendChild(script);
+
+  // Send only the event name, never a phone number, form data, or location.
+  d.addEventListener('click', function (event) {
+    if (!event.isTrusted || !event.target || !event.target.closest) return;
+    var link = event.target.closest('a[href^="tel:"]');
+    if (!link) return;
+    try { w[q].push('event', 'phone_click', {}); } catch (_) { /* Do not interrupt the call. */ }
+  }, true);
+})();
